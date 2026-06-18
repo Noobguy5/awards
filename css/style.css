@@ -1,0 +1,347 @@
+/* --- GLOBAL CONFIGURATION & LUXURY THEME --- */
+:root {
+    --bg-black: #0a0a0a;
+    --velvet-gradient: radial-gradient(circle at center, #161212 0%, #050505 100%);
+    --gold-primary: #d4af37;
+    --gold-light: #f3e5ab;
+    --gold-dark: #aa7c11;
+    --gold-gradient: linear-gradient(135deg, #aa7c11 0%, #d4af37 50%, #f3e5ab 100%);
+    --font-serif: 'Cinzel', Georgia, serif;
+    --font-body: 'Cormorant Garamond', serif;
+    --transition-speed: 1s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    background-color: var(--bg-black);
+    background-image: var(--velvet-gradient);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 18px;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+}
+
+/* --- SECTIONS LAYOUT CONTROLLER --- */
+.cinematic-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1200px;
+}
+
+.scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(1.06) translateZ(-60px);
+    transition: opacity var(--transition-speed) cubic-bezier(0.25, 1, 0.5, 1),
+                transform var(--transition-speed) cubic-bezier(0.25, 1, 0.5, 1),
+                visibility var(--transition-speed);
+    z-index: 1;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1) translateZ(0);
+    z-index: 2;
+}
+
+.scene.exit {
+    opacity: 0;
+    transform: scale(0.94) translateZ(60px);
+    pointer-events: none;
+}
+
+.scene-content {
+    max-width: 800px;
+    width: 90%;
+    text-align: center;
+    padding: 2rem;
+    z-index: 10;
+}
+
+/* --- THE DYNAMIC ENVELOPE OSCAR MECHANIC --- */
+.envelope-wrapper {
+    width: 320px;
+    height: 210px;
+    margin: 2rem auto;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.envelope {
+    width: 100%;
+    height: 100%;
+    background: #1e1a15;
+    border: 2px solid var(--gold-primary);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 158px solid transparent;
+    border-right: 158px solid transparent;
+    border-top: 105px solid #2d251d;
+    transform-origin: top;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3;
+}
+
+.envelope-seal {
+    position: absolute;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    background: var(--gold-gradient);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+    font-size: 1.1rem;
+    z-index: 4;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: opacity 0.3s ease;
+}
+
+.envelope-paper {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    width: 296px;
+    height: 195px;
+    background: #fffefb;
+    color: #111111;
+    padding: 2.5rem 1rem;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    z-index: 2;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Envelope Animated Active Transitions */
+.envelope.open {
+    transform: translateY(30px) rotateX(-10deg);
+}
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+.envelope.open .envelope-seal {
+    opacity: 0;
+    pointer-events: none;
+}
+.envelope.open .envelope-paper {
+    transform: translateY(-130px) translateZ(30px) scale(1.05);
+    z-index: 5;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* --- PICTURES REVEAL AREA --- */
+.winner-reveal {
+    display: none;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.winner-reveal.show {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.frame-container {
+    width: 320px;
+    height: 400px;
+    margin: 0 auto 1.5rem auto;
+    border: 6px solid transparent;
+    border-image: linear-gradient(135deg, #aa7c11, #f3e5ab, #aa7c11) 1;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+    overflow: hidden;
+    position: relative;
+}
+
+.winner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Dynamic Fallback if local photo pathways are unmapped */
+.img-fallback {
+    background: radial-gradient(circle, #2a221a 0%, #111111 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.img-fallback::after {
+    content: '🏆';
+    font-size: 4.5rem;
+    filter: drop-shadow(0 0 15px var(--gold-primary));
+    animation: simplePulse 2s infinite alternate ease-in-out;
+}
+
+@keyframes simplePulse {
+    to { transform: scale(1.1); }
+}
+
+/* --- ATMOSPHERIC DETAILS --- */
+.spotlight {
+    position: fixed;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200vw;
+    height: 200vh;
+    background: radial-gradient(circle at 50% 0%, rgba(212,175,55,0.07) 0%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.gold-particle {
+    position: absolute;
+    background: var(--gold-gradient);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatParticle 12s infinite linear;
+}
+
+@keyframes floatParticle {
+    0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(-5vh) translateX(80px); opacity: 0; }
+}
+
+.flash-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.flash-active { animation: cameraFlash 0.5s ease-out; }
+@keyframes cameraFlash { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+/* --- TYPOGRAPHY & INTERACTIVE DESIGN ELEMENTS --- */
+h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: 0.15em; text-transform: uppercase; }
+.glint-text {
+    font-size: 3.5rem; font-weight: 900;
+    background: linear-gradient(to right, #aa7c11 20%, #f3e5ab 40%, #f3e5ab 60%, #aa7c11 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shineText 5s linear infinite;
+}
+@keyframes shineText { to { background-position: 200% center; } }
+.year { font-size: 2.2rem; display: block; margin-top: 0.5rem; letter-spacing: 0.25em; font-weight: 400; }
+.subtitle { font-size: 1.4rem; font-style: italic; color: #ccc; margin: 2rem 0; }
+.category { font-size: 0.95rem; color: var(--gold-primary); margin-bottom: 0.5rem; font-weight: 600; }
+.award-title { font-size: 2.4rem; margin-bottom: 2rem; }
+.laurel-wreath { font-size: 3.5rem; margin-bottom: 1rem; }
+.acceptance-speech { font-size: 1.5rem; font-style: italic; color: var(--gold-light); margin-top: 1rem; }
+
+/* --- LUXURY NAVIGATION CONTROLS --- */
+.gold-btn {
+    background: transparent;
+    border: 1px solid var(--gold-primary);
+    padding: 1.1rem 2.8rem;
+    font-family: var(--font-serif);
+    color: #ffffff;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+.gold-btn:hover { color: #000; border-color: var(--gold-light); box-shadow: 0 0 20px rgba(212,175,55,0.4); }
+.gold-btn::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: var(--gold-gradient); transition: all 0.4s ease; z-index: -1;
+}
+.gold-btn:hover::before { left: 0; }
+
+.next-btn {
+    display: none;
+    opacity: 0;
+    margin: 2rem auto 0 auto;
+}
+
+/* --- FINALE & CLIMAX SCREEN LAYOUTS --- */
+.grand-frame { width: 420px; height: 500px; max-width: 85vw; }
+.finale-quote { font-family: var(--font-serif); font-size: 1.8rem; margin: 2rem 0; }
+.fullscreen-bg-image {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center; transform: scale(1.05);
+}
+.scrim-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, rgba(10,10,10,0.4) 0%, rgba(5,5,5,0.92) 100%);
+}
+.high-z { z-index: 10; }
+.poetic-wrapper { margin-bottom: 3.5rem; }
+.poetic-line {
+    font-size: 2.1rem; opacity: 0; transform: translateY(20px); margin: 1.5rem 0;
+    transition: all 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.poetic-line.permanent-gold { font-family: var(--font-serif); font-weight: 700; color: var(--gold-primary); }
+.scene.active .poetic-line:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.8s; }
+.scene.active .poetic-line:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 2.8s; }
+.scene.active .poetic-line:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 4.8s; }
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 768px) {
+    body, html { font-size: 16px; }
+    .glint-text { font-size: 2.3rem; }
+    .award-title { font-size: 1.7rem; }
+    .frame-container, .grand-frame { width: 260px; height: 340px; }
+    .acceptance-speech { font-size: 1.25rem; }
+    .poetic-line { font-size: 1.4rem; }
+}

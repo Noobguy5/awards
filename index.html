@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Golden Heart Awards 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="spotlight"></div>
+    <div class="particles-container" id="particles"></div>
+    <div class="flash-overlay" id="flashOverlay"></div>
+
+    <main class="cinematic-container">
+
+        <section class="scene active" id="intro">
+            <div class="scene-content">
+                <div class="laurel-wreath">🏆</div>
+                <h1 class="glint-text">The Golden Heart <br><span class="year">Awards 2026</span></h1>
+                <p class="subtitle">An elegant celebration of an extraordinary soul</p>
+                <button class="gold-btn" id="startBtn">
+                    <span class="btn-text">Begin Ceremony</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="scene locked" id="award1" data-award="1">
+            <div class="scene-content">
+                <h2 class="category">Category I</h2>
+                <h3 class="award-title">Best Smile</h3>
+                <div class="envelope-wrapper">
+                    <div class="envelope" onclick="revealWinner(1)">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-seal">✨</div>
+                        <div class="envelope-paper">
+                            <p>And the Winner is...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="winner-reveal">
+                    <div class="frame-container">
+                        <img src="assets/images/1.jpg" alt="Winner 1" class="winner-img" onerror="this.style.display='none'; this.parentNode.classList.add('img-fallback');">
+                    </div>
+                    <p class="acceptance-speech">"A single smile capable of lighting up the darkest room."</p>
+                </div>
+                <button class="gold-btn next-btn">Next Category</button>
+            </div>
+        </section>
+
+        <section class="scene locked" id="award2" data-award="2">
+            <div class="scene-content">
+                <h2 class="category">Category II</h2>
+                <h3 class="award-title">Best Laugh</h3>
+                <div class="envelope-wrapper">
+                    <div class="envelope" onclick="revealWinner(2)">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-seal">✨</div>
+                        <div class="envelope-paper">
+                            <p>And the Winner is...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="winner-reveal">
+                    <div class="frame-container">
+                        <img src="assets/images/2.jpg" alt="Winner 2" class="winner-img" onerror="this.style.display='none'; this.parentNode.classList.add('img-fallback');">
+                    </div>
+                    <p class="acceptance-speech">"The sweetest symphony and my favorite sound in the universe."</p>
+                </div>
+                <button class="gold-btn next-btn">Next Category</button>
+            </div>
+        </section>
+
+        <section class="scene locked" id="award3" data-award="3">
+            <div class="scene-content">
+                <h2 class="category">Category III</h2>
+                <h3 class="award-title">Most Beautiful Eyes</h3>
+                <div class="envelope-wrapper">
+                    <div class="envelope" onclick="revealWinner(3)">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-seal">✨</div>
+                        <div class="envelope-paper">
+                            <p>And the Winner is...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="winner-reveal">
+                    <div class="frame-container">
+                        <img src="assets/images/3.jpg" alt="Winner 3" class="winner-img" onerror="this.style.display='none'; this.parentNode.classList.add('img-fallback');">
+                    </div>
+                    <p class="acceptance-speech">"Galaxies reside within them, and I easily get lost every time."</p>
+                </div>
+                <button class="gold-btn next-btn">Next Category</button>
+            </div>
+        </section>
+
+        <section class="scene locked" id="award4" data-award="4">
+            <div class="scene-content">
+                <h2 class="category">Category IV</h2>
+                <h3 class="award-title">Most Caring Person</h3>
+                <div class="envelope-wrapper">
+                    <div class="envelope" onclick="revealWinner(4)">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-seal">✨</div>
+                        <div class="envelope-paper">
+                            <p>And the Winner is...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="winner-reveal">
+                    <div class="frame-container">
+                        <img src="assets/images/4.jpg" alt="Winner 4" class="winner-img" onerror="this.style.display='none'; this.parentNode.classList.add('img-fallback');">
+                    </div>
+                    <p class="acceptance-speech">"For the endless warmth, unconditional love, and comforting presence."</p>
+                </div>
+                <button class="gold-btn next-btn">Next Category</button>
+            </div>
+        </section>
+
+        <section class="scene locked" id="award5" data-award="5">
+            <div class="scene-content">
+                <h2 class="category">Category V</h2>
+                <h3 class="award-title">Best Hug</h3>
+                <div class="envelope-wrapper">
+                    <div class="envelope" onclick="revealWinner(5)">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-seal">✨</div>
+                        <div class="envelope-paper">
+                            <p>And the Winner is...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="winner-reveal">
+                    <div class="frame-container">
+                        <img src="assets/images/5.jpg" alt="Winner 5" class="winner-img" onerror="this.style.display='none'; this.parentNode.classList.add('img-fallback');">
+                    </div>
+                    <p class="acceptance-speech">"My ultimate safe haven. Where all the world's noise instantly fades."</p>
+                </div>
+                <button class="gold-btn next-btn">Next Category</button>
+            </div>
+        </section>
+
+        <section class="scene locked" id="award6" data-award="6">
+            <div class="scene-content">
+                <h2 class="category">Category VI</h2>
+                <h3 class="award-title">Adventure Partner</h3>
+                <div class="envelope-wrapper">
+                    <div class="envelope" onclick="revealWinner(6)">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-seal">✨</div>
+                        <div class="envelope-paper">
+                            <p>And the Winner is...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="winner-reveal">
+                    <div class="frame-container">
+                        <img src="assets/images/6.jpg" alt="Winner 6" class="winner-img" onerror="this.style.display='none'; this.parentNode.classList.add('img-fallback');">
+                    </div>
+                    <p class="acceptance-speech">"The one I want to traverse roads, cities, and lifetimes with."</p>
+                </div>
+                <button class="gold-btn next-btn">Next Category</button>
+            </div>
+        </section>
+
+        <section class="scene locked" id="award7" data-award="7">
+            <div class="scene-content">
+                <h2 class="category">Category VII</h2>
+                <h3 class="award-title">Most Beautiful Soul</h3>
+                <div class="envelope-wrapper">
+                    <div class="envelope" onclick="revealWinner(7)">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-seal">✨</div>
+                        <div class="envelope-paper">
+                            <p>And the Winner is...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="winner-reveal">
+                    <div class="frame-container">
+                        <img src="assets/images/7.jpg" alt="Winner 7" class="winner-img" onerror="this.style.display='none'; this.parentNode.classList.add('img-fallback');">
+                    </div>
+                    <p class="acceptance-speech">"Pure kindness, radiant grace, and genuine magic inside out."</p>
+                </div>
+                <button class="gold-btn next-btn">Next Category</button>
+            </div>
+        </section>
+
+        <section class="scene locked" id="award8" data-award="8">
+            <div class="scene-content">
+                <h2 class="category">Category VIII</h2>
+                <h3 class="award-title">My Favorite Person</h3>
+                <div class="envelope-wrapper">
+                    <div class="envelope" onclick="revealWinner(8)">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-seal">✨</div>
+                        <div class="envelope-paper">
+                            <p>And the Winner is...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="winner-reveal">
+                    <div class="frame-container">
+                        <img src="assets/images/8.jpg" alt="Winner 8" class="winner-img" onerror="this.style.display='none'; this.parentNode.classList.add('img-fallback');">
+                    </div>
+                    <p class="acceptance-speech">"Without question, without hesitation. Today, tomorrow, and forever."</p>
+                </div>
+                <button class="gold-btn next-btn">Proceed to Grand Finale</button>
+            </div>
+        </section>
+
+        <section class="scene locked" id="finale">
+            <div class="scene-content full-width">
+                <h2 class="category gold-glow">The Pinnacle Honor</h2>
+                <h3 class="award-title">Lifetime Achievement Award</h3>
+                
+                <div class="finale-reveal-box" id="finaleReveal">
+                    <div class="frame-container grand-frame">
+                        <img src="assets/images/9.jpg" alt="Lifetime Honor" class="winner-img grand-img" onerror="this.style.display='none'; this.parentNode.classList.add('img-fallback');">
+                    </div>
+                    <h4 class="finale-quote">"For making my world brighter every single day."</h4>
+                    <button class="gold-btn" id="ultimateBtn">Accept Ultimate Honor</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="scene locked" id="climax">
+            <div class="fullscreen-bg-image" style="background-image: url('assets/images/10.jpg');"></div>
+            <div class="scrim-overlay"></div>
+            <div class="scene-content high-z">
+                <div class="poetic-wrapper">
+                    <p class="poetic-line">You don't need awards to be amazing.</p>
+                    <p class="poetic-line">But if they existed...</p>
+                    <p class="poetic-line permanent-gold">You'd win every single one.</p>
+                </div>
+                <button class="gold-btn replay-btn" id="replayBtn">Replay Ceremony</button>
+            </div>
+        </section>
+
+    </main>
+
+    <audio id="audioIntro" src="assets/audio/orchestra.mp3" loop></audio>
+    <audio id="audioDrum" src="assets/audio/drumroll.mp3"></audio>
+    <audio id="audioFanfare" src="assets/audio/fanfare.mp3"></audio>
+    <audio id="audioApplause" src="assets/audio/applause.mp3"></audio>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
